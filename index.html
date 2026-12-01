@@ -49,6 +49,23 @@
             background-color: #18181c; display: block; margin: 0 auto 20px auto;
             pointer-events: none; user-select: none;
         }
+        .input-group { margin-bottom: 20px; text-align: right; }
+        .input-label { display: block; color: #e5c158; font-size: 0.95rem; font-weight: bold; margin-bottom: 8px; }
+        .phone-input {
+            width: 100%; padding: 14px 16px; border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.4); background-color: #18181c;
+            color: #ffffff; font-size: 1.1rem; box-sizing: border-box; text-align: left; direction: ltr;
+            outline: none; transition: 0.2s;
+        }
+        .phone-input:focus { border-color: #d4af37; box-shadow: 0 0 12px rgba(212, 175, 55, 0.25); }
+        .code-result {
+            background-color: #18181c; border: 1px dashed #d4af37; border-radius: 12px;
+            padding: 20px; margin-top: 20px;
+        }
+        .pair-code-text {
+            font-size: 1.8rem; font-weight: 900; letter-spacing: 3px; color: #e5c158;
+            margin: 10px 0; font-family: monospace;
+        }
         .btn-primary {
             display: inline-block; width: 100%;
             background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
@@ -57,6 +74,7 @@
             box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25); transition: all 0.25s ease;
         }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
         .btn-secondary {
             background-color: transparent; color: #a1a1aa; border: 1px solid #27272a;
             padding: 10px 26px; border-radius: 10px; cursor: pointer; margin-top: 20px;
@@ -103,7 +121,7 @@
             <h2>اختر وجهتك</h2>
             <p>حدد القسم الذي تود الدخول إليه:</p>
             <div class="options-grid">
-                <div class="option-box" onclick="openBotServer()">
+                <div class="option-box" onclick="showPage('install-page')">
                     <div class="option-title">🤖 تنصيب البوت</div>
                     <p class="option-desc">استخراج كود الربط وتشغيل بوت آرثر على رقمك مباشرة.</p>
                 </div>
@@ -117,6 +135,28 @@
                 </div>
             </div>
             <button class="btn-secondary" onclick="showPage('home-page')">→ العودة للرئيسية</button>
+        </div>
+    </div>
+
+    <div id="install-page" class="hidden">
+        <div class="card">
+            <div class="status-badge">⚡ نظام الربط المباشر</div>
+            <h2>تنصيب بوت آرثر</h2>
+            <p>أدخل رقم الواتساب الخاص بك مع رمز الدولة (بدون علامة +) للحصول على كود الربط فوراً:</p>
+            <div class="input-group">
+                <label class="input-label">رقم الهاتف (مثال: 212701912102)</label>
+                <input type="tel" id="wa-number" class="phone-input" placeholder="212701912102">
+            </div>
+            <button id="pair-btn" class="btn-primary" onclick="requestPairingCode()">🔑 استخراج كود الربط</button>
+            <div id="code-box" class="code-result hidden">
+                <div style="color: #a1a1aa; font-size: 0.9rem;">كود الربط الخاص بك:</div>
+                <div id="pair-code-display" class="pair-code-text">---- ----</div>
+                <button class="btn-secondary" style="margin-top: 8px;" onclick="copyPairCode()">📋 نسخ الكود</button>
+                <p style="font-size: 0.85rem; margin-top: 12px; margin-bottom: 0;">افتح واتساب ⬅️ الأجهزة المرتبطة ⬅️ الربط برقم الهاتف وأدخل الكود.</p>
+            </div>
+            <div id="error-box" style="color: #f87171; margin-top: 15px; font-size: 0.95rem;" class="hidden"></div>
+            <div class="divider"></div>
+            <button class="btn-secondary" onclick="showPage('options-page')">→ العودة للخيارات</button>
         </div>
     </div>
 
@@ -147,9 +187,14 @@
 </div>
 
 <script>
+    const slash = String.fromCharCode(47);
+    // رابط نفق البوت الآمن في Katabump
+    const BOT_API = "https:" + slash + slash + "://trycloudflare.com";
+
     function showPage(pageId) {
         document.getElementById('home-page').classList.add('hidden');
         document.getElementById('options-page').classList.add('hidden');
+        document.getElementById('install-page').classList.add('hidden');
         document.getElementById('developer-page').classList.add('hidden');
         document.getElementById('dev-page').classList.add('hidden');
         document.getElementById(pageId).classList.remove('hidden');
@@ -160,18 +205,58 @@
         showPage('dev-page');
     }
 
-    function openBotServer() {
-        const slash = String.fromCharCode(47);
-        window.location.href = "http:" + slash + slash + "147.135.213.131:20372";
+    async function requestPairingCode() {
+        const numInput = document.getElementById('wa-number').value.replace(/[^0-9]/g, '');
+        const btn = document.getElementById('pair-btn');
+        const codeBox = document.getElementById('code-box');
+        const errorBox = document.getElementById('error-box');
+
+        errorBox.classList.add('hidden');
+        codeBox.classList.add('hidden');
+
+        if (!numInput || numInput.length < 8) {
+            errorBox.innerText = "⚠️ يرجى إدخال رقم هاتف صحيح مع رمز الدولة.";
+            errorBox.classList.remove('hidden');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = "⏳ جاري توليد الكود من السيرفر...";
+
+        try {
+            const res = await fetch(BOT_API + slash + "api" + slash + "pair", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ number: numInput })
+            });
+            const data = await res.json();
+            if (data.success && data.code) {
+                document.getElementById('pair-code-display').innerText = data.code;
+                codeBox.classList.remove('hidden');
+            } else {
+                errorBox.innerText = "❌ " + (data.error || "فشل استخراج الكود، حاول مرة أخرى.");
+                errorBox.classList.remove('hidden');
+            }
+        } catch (err) {
+            errorBox.innerText = "❌ تعذر الاتصال بسيرفر البوت حالياً.";
+            errorBox.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "🔑 استخراج كود الربط";
+        }
+    }
+
+    function copyPairCode() {
+        const code = document.getElementById('pair-code-display').innerText;
+        navigator.clipboard.writeText(code.replace('-', ''));
+        alert("تم نسخ الكود: " + code);
     }
 
     function openWhatsApp() {
-        const slash = String.fromCharCode(47);
         window.open("https:" + slash + slash + "wa.me" + slash + "212701912102", "_blank");
     }
 
     function openTelegram() {
-        const slash = String.fromCharCode(47);
         window.open("https:" + slash + slash + "t.me" + slash + "Rania_King", "_blank");
     }
 </script>
