@@ -19,10 +19,7 @@
             box-sizing: border-box;
             text-align: center;
         }
-        .container {
-            max-width: 550px;
-            width: 100%;
-        }
+        .container { max-width: 550px; width: 100%; }
         .card {
             background-color: #1e293b;
             padding: 35px;
@@ -78,27 +75,14 @@
             padding: 20px;
             border-radius: 12px;
             border: 1px solid #334155;
-            text-decoration: none;
             color: white;
             transition: 0.2s;
             display: block;
             cursor: pointer;
         }
-        .option-box:hover {
-            border-color: #38bdf8;
-            transform: translateX(-5px);
-        }
-        .option-title {
-            font-size: 1.15rem;
-            font-weight: bold;
-            color: #38bdf8;
-            margin-bottom: 5px;
-        }
-        .option-desc {
-            font-size: 0.9rem;
-            color: #94a3b8;
-            margin: 0;
-        }
+        .option-box:hover { border-color: #38bdf8; transform: translateX(-5px); }
+        .option-title { font-size: 1.15rem; font-weight: bold; color: #38bdf8; margin-bottom: 5px; }
+        .option-desc { font-size: 0.9rem; color: #94a3b8; margin: 0; }
 
         .social-links {
             display: flex;
@@ -107,11 +91,10 @@
             flex-wrap: wrap;
         }
         .social-btn {
-            background-color: #334155;
-            color: #f8fafc;
+            border: none;
+            cursor: pointer;
             padding: 12px 24px;
             border-radius: 8px;
-            text-decoration: none;
             font-size: 1rem;
             font-weight: bold;
             transition: 0.2s;
@@ -153,8 +136,8 @@
             <h2>من أنا؟</h2>
             <p>أنا <strong>آرثر</strong>، مهتم بالبرمجة وتطوير البوتات والأفكار التقنية الحديثة. تواصل معي مباشرة عبر:</p>
             <div class="social-links">
-                <a href="https://wa.me/212 701-912102" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp">تواصل واتساب</a>
-                <a href="https://t.me/Rania_King" target="_blank" rel="noopener noreferrer" class="social-btn telegram">تواصل تيليجرام</a>
+                <button class="social-btn whatsapp" onclick="openWhatsApp()">تواصل واتساب</button>
+                <button class="social-btn telegram" onclick="openTelegram()">تواصل تيليجرام</button>
             </div>
         </div>
     </div>
@@ -209,6 +192,16 @@
     function openDevPage(sectionName) {
         document.getElementById('dev-title').innerText = sectionName;
         showPage('dev-page');
+    }
+
+    function openWhatsApp() {
+        const phone = "212701912102";
+        window.open("https://whatsapp.com" + phone, "_blank");
+    }
+
+    function openTelegram() {
+        const user = "Rania_King";
+        window.open("https://t.me" + user, "_blank");
     }
 </script>
 
