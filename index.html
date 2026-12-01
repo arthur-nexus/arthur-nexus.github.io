@@ -4,264 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة آرثر | Arthur Nexus</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at top, #1a1814 0%, #09090b 100%);
-            color: #f4f4f5;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
-            text-align: center;
-        }
-        .container { max-width: 550px; width: 100%; }
-        .card {
-            background-color: #121215;
-            padding: 40px 35px;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.08);
-            margin-bottom: 20px;
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            animation: fadeIn 0.4s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        h1, h2 {
-            margin-top: 0;
-            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8020 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 800;
-        }
-        h1 { font-size: 2rem; margin-bottom: 12px; }
-        h2 { font-size: 1.6rem; margin-bottom: 12px; }
-        p { color: #a1a1aa; line-height: 1.8; margin-bottom: 25px; font-size: 1.05rem; }
-        .dev-avatar {
-            width: 125px; height: 125px; border-radius: 50%; object-fit: cover;
-            border: 3px solid #d4af37; box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
-            background-color: #18181c; display: block; margin: 0 auto 20px auto;
-            pointer-events: none; user-select: none;
-        }
-        .input-group { margin-bottom: 20px; text-align: right; }
-        .input-label { display: block; color: #e5c158; font-size: 0.95rem; font-weight: bold; margin-bottom: 8px; }
-        .phone-input {
-            width: 100%; padding: 14px 16px; border-radius: 12px;
-            border: 1px solid rgba(212, 175, 55, 0.4); background-color: #18181c;
-            color: #ffffff; font-size: 1.1rem; box-sizing: border-box; text-align: left; direction: ltr;
-            outline: none; transition: 0.2s;
-        }
-        .phone-input:focus { border-color: #d4af37; box-shadow: 0 0 12px rgba(212, 175, 55, 0.25); }
-        .code-result {
-            background-color: #18181c; border: 1px dashed #d4af37; border-radius: 12px;
-            padding: 20px; margin-top: 20px;
-        }
-        .pair-code-text {
-            font-size: 1.8rem; font-weight: 900; letter-spacing: 3px; color: #e5c158;
-            margin: 10px 0; font-family: monospace;
-        }
-        .btn-primary {
-            display: inline-block; width: 100%;
-            background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
-            color: #09090b; padding: 15px 30px; border-radius: 12px;
-            font-weight: 800; font-size: 1.1rem; border: none; cursor: pointer;
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25); transition: all 0.25s ease;
-        }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4); }
-        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-secondary {
-            background-color: transparent; color: #a1a1aa; border: 1px solid #27272a;
-            padding: 10px 26px; border-radius: 10px; cursor: pointer; margin-top: 20px;
-            font-size: 0.95rem; transition: 0.2s;
-        }
-        .btn-secondary:hover { color: #d4af37; border-color: #d4af37; }
-        .options-grid { display: flex; flex-direction: column; gap: 15px; text-align: right; }
-        .option-box {
-            background-color: #18181c; padding: 22px; border-radius: 14px;
-            border: 1px solid #27272a; color: white; transition: all 0.25s ease; cursor: pointer;
-        }
-        .option-box:hover { border-color: #d4af37; background-color: #1c1a15; transform: translateX(-6px); }
-        .option-title { font-size: 1.15rem; font-weight: bold; color: #e5c158; margin-bottom: 6px; }
-        .option-desc { font-size: 0.9rem; color: #a1a1aa; margin: 0; }
-        .social-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
-        .social-btn { border: none; cursor: pointer; padding: 13px 26px; border-radius: 10px; font-size: 1rem; font-weight: bold; transition: 0.2s; }
-        .social-btn.whatsapp { background-color: #1f2922; color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3); }
-        .social-btn.whatsapp:hover { background-color: #25D366; color: #09090b; }
-        .social-btn.telegram { background-color: #1a2631; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
-        .social-btn.telegram:hover { background-color: #26A5E4; color: #ffffff; }
-        .status-badge {
-            display: inline-block; background-color: rgba(212, 175, 55, 0.1);
-            color: #e5c158; border: 1px solid rgba(212, 175, 55, 0.35);
-            padding: 6px 18px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; margin-bottom: 18px;
-        }
-        .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent); margin: 25px 0; }
-        .hidden { display: none; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="container">
-
-    <div id="home-page">
-        <div class="card">
-            <div class="status-badge">👑 عالم آرثر الرقمي</div>
-            <h1>مرحباً بك في منصتي</h1>
-            <p>حياك الله في منصة آرثر.</p>
-            <button class="btn-primary" onclick="showPage('options-page')">ابدأ الآن ←</button>
-        </div>
+    <div id="home-card" class="card">
+        <div class="status-badge">👑 عالم آرثر الرقمي</div>
+        <h1>مرحباً بك في منصتي</h1>
+        <p>حياك الله في منصة آرثر.</p>
+        <button class="btn-primary" style="width: 100%;" onclick="document.getElementById('home-card').classList.add('hidden'); document.getElementById('menu-card').classList.remove('hidden');">ابدأ الآن ←</button>
     </div>
 
-    <div id="options-page" class="hidden">
-        <div class="card">
-            <h2>اختر وجهتك</h2>
-            <p>حدد القسم الذي تود الدخول إليه:</p>
-            <div class="options-grid">
-                <div class="option-box" onclick="showPage('install-page')">
-                    <div class="option-title">🤖 تنصيب البوت</div>
-                    <p class="option-desc">استخراج كود الربط وتشغيل بوت آرثر على رقمك مباشرة.</p>
-                </div>
-                <div class="option-box" onclick="showPage('developer-page')">
-                    <div class="option-title">💻 قسم المطورين</div>
-                    <p class="option-desc">التعريف بالمطور آرثر، وسائل التواصل المباشر، والأدوات.</p>
-                </div>
-                <div class="option-box" onclick="openDevPage('🚀 مشاريع وأفكار أخرى')">
-                    <div class="option-title">🚀 مشاريع وأفكار أخرى</div>
-                    <p class="option-desc">تجارب تقنية وميزات جديدة يتم إضافتها باستمرار.</p>
-                </div>
-            </div>
-            <button class="btn-secondary" onclick="showPage('home-page')">→ العودة للرئيسية</button>
+    <div id="menu-card" class="card hidden">
+        <h2>اختر وجهتك</h2>
+        <p>حدد القسم الذي تود الدخول إليه:</p>
+        <div class="options-grid">
+            <a href="install.html" class="option-box">
+                <div class="option-title"><span>🤖 تنصيب البوت</span><span class="tag-live">مباشر</span></div>
+                <p class="option-desc">استخراج كود الربط، فحص حالة الاتصال، وتشغيل بوت آرثر 24/7.</p>
+            </a>
+            <a href="projects.html" class="option-box">
+                <div class="option-title"><span>🚀 مشاريع وأفكار أخرى</span><span class="tag-live">محدّث</span></div>
+                <p class="option-desc">معرض أدوات آرثر البرمجية والابتكارات التقنية المتجددة.</p>
+            </a>
+            <a href="developer.html" class="option-box">
+                <div class="option-title"><span>💻 قسم المطورين</span></div>
+                <p class="option-desc">التعريف بالمطور آرثر، وسائل التواصل المباشر، والحسابات الرسمية.</p>
+            </a>
         </div>
+        <button class="btn-secondary" onclick="document.getElementById('menu-card').classList.add('hidden'); document.getElementById('home-card').classList.remove('hidden');">→ العودة للرئيسية</button>
     </div>
-
-    <div id="install-page" class="hidden">
-        <div class="card">
-            <div class="status-badge">⚡ نظام الربط المباشر</div>
-            <h2>تنصيب بوت آرثر</h2>
-            <p>أدخل رقم الواتساب الخاص بك مع رمز الدولة (بدون علامة +) للحصول على كود الربط فوراً:</p>
-            <div class="input-group">
-                <label class="input-label">رقم الهاتف (مثال: 212701912102)</label>
-                <input type="tel" id="wa-number" class="phone-input" placeholder="212701912102">
-            </div>
-            <button id="pair-btn" class="btn-primary" onclick="requestPairingCode()">🔑 استخراج كود الربط</button>
-            <div id="code-box" class="code-result hidden">
-                <div style="color: #a1a1aa; font-size: 0.9rem;">كود الربط الخاص بك:</div>
-                <div id="pair-code-display" class="pair-code-text">---- ----</div>
-                <button class="btn-secondary" style="margin-top: 8px;" onclick="copyPairCode()">📋 نسخ الكود</button>
-                <p style="font-size: 0.85rem; margin-top: 12px; margin-bottom: 0;">افتح واتساب ⬅️ الأجهزة المرتبطة ⬅️ الربط برقم الهاتف وأدخل الكود.</p>
-            </div>
-            <div id="error-box" style="color: #f87171; margin-top: 15px; font-size: 0.95rem;" class="hidden"></div>
-            <div class="divider"></div>
-            <button class="btn-secondary" onclick="showPage('options-page')">→ العودة للخيارات</button>
-        </div>
-    </div>
-
-    <div id="developer-page" class="hidden">
-        <div class="card">
-            <img src="me.jpg" alt="آرثر" class="dev-avatar" onerror="if(this.src.indexOf('me.jpg')!==-1){this.src='me.png';}else{this.src='https://ui-avatars.com';}">
-            <div class="status-badge">💻 المطور</div>
-            <h2>من أنا؟</h2>
-            <p>أنا <strong style="color: #e5c158;">آرثر</strong>، شغوف بعالم البرمجة وتطوير البوتات الذكية وبناء الأفكار التقنية الحديثة. يسعدني تواصلك معي مباشرة عبر حساباتي الرسمية:</p>
-            <div class="social-links">
-                <button class="social-btn whatsapp" onclick="openWhatsApp()">تواصل واتساب</button>
-                <button class="social-btn telegram" onclick="openTelegram()">تواصل تيليجرام</button>
-            </div>
-            <div class="divider"></div>
-            <button class="btn-secondary" onclick="showPage('options-page')">→ العودة للخيارات</button>
-        </div>
-    </div>
-
-    <div id="dev-page" class="hidden">
-        <div class="card">
-            <div class="status-badge">🚧 قيد التطوير حالياً</div>
-            <h2 id="dev-title">اسم القسم</h2>
-            <p>نعمل حالياً على بناء وتجهيز هذا القسم بأفضل شكل ممكن. سيتوفر قريباً بإذن الله!</p>
-            <button class="btn-secondary" onclick="showPage('options-page')">→ العودة للخيارات</button>
-        </div>
-    </div>
-
 </div>
-
-<script>
-    function showPage(pageId) {
-        document.getElementById('home-page').classList.add('hidden');
-        document.getElementById('options-page').classList.add('hidden');
-        document.getElementById('install-page').classList.add('hidden');
-        document.getElementById('developer-page').classList.add('hidden');
-        document.getElementById('dev-page').classList.add('hidden');
-        document.getElementById(pageId).classList.remove('hidden');
-    }
-
-    function openDevPage(sectionName) {
-        document.getElementById('dev-title').innerText = sectionName;
-        showPage('dev-page');
-    }
-
-    async function requestPairingCode() {
-        const numInput = document.getElementById('wa-number').value.replace(/[^0-9]/g, '');
-        const btn = document.getElementById('pair-btn');
-        const codeBox = document.getElementById('code-box');
-        const errorBox = document.getElementById('error-box');
-
-        errorBox.classList.add('hidden');
-        codeBox.classList.add('hidden');
-
-        if (!numInput || numInput.length < 8) {
-            errorBox.innerText = "⚠️ يرجى إدخال رقم هاتف صحيح مع رمز الدولة.";
-            errorBox.classList.remove('hidden');
-            return;
-        }
-
-        btn.disabled = true;
-        btn.innerText = "⏳ جاري الاتصال بالسيرفر وتوليد الكود...";
-
-        try {
-            const slash = String.fromCharCode(47);
-            const serverRes = await fetch("server.json?t=" + Date.now());
-            const serverData = await serverRes.json();
-            const activeBotApi = serverData.url;
-
-            const res = await fetch(activeBotApi + slash + "api" + slash + "pair", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ number: numInput })
-            });
-            const data = await res.json();
-            if (data.success && data.code) {
-                document.getElementById('pair-code-display').innerText = data.code;
-                codeBox.classList.remove('hidden');
-            } else {
-                errorBox.innerText = "❌ " + (data.error || "فشل استخراج الكود، حاول مرة أخرى.");
-                errorBox.classList.remove('hidden');
-            }
-        } catch (err) {
-            errorBox.innerText = "❌ تعذر الاتصال بسيرفر البوت حالياً.";
-            errorBox.classList.remove('hidden');
-        } finally {
-            btn.disabled = false;
-            btn.innerText = "🔑 استخراج كود الربط";
-        }
-    }
-
-    function copyPairCode() {
-        const code = document.getElementById('pair-code-display').innerText;
-        navigator.clipboard.writeText(code.replace('-', ''));
-        alert("تم نسخ الكود: " + code);
-    }
-
-    function openWhatsApp() {
-        const slash = String.fromCharCode(47);
-        window.open("https:" + slash + slash + "wa.me" + slash + "212701912102", "_blank");
-    }
-
-    function openTelegram() {
-        const slash = String.fromCharCode(47);
-        window.open("https:" + slash + slash + "t.me" + slash + "Rania_King", "_blank");
-    }
-</script>
 </body>
 </html>
