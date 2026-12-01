@@ -124,7 +124,6 @@
 
 <div class="container">
 
-    <!-- 1. الصفحة الرئيسية -->
     <div id="home-page">
         <div class="card">
             <h1>مرحباً بك في منصتي</h1>
@@ -142,7 +141,6 @@
         </div>
     </div>
 
-    <!-- 2. صفحة الخيارات -->
     <div id="options-page" class="hidden">
         <div class="card">
             <h2>اختر وجهتك</h2>
@@ -169,7 +167,6 @@
         </div>
     </div>
 
-    <!-- 3. شاشة تحت التطوير -->
     <div id="dev-page" class="hidden">
         <div class="card">
             <div class="status-badge">🚧 قيد التطوير حالياً</div>
@@ -195,13 +192,15 @@
     }
 
     function openWhatsApp() {
-        const phone = "212701912102";
-        window.open("https://whatsapp.com" + phone, "_blank");
+        const slash = String.fromCharCode(47);
+        const url = "https:" + slash + slash + "wa.me" + slash + "212701912102";
+        window.open(url, "_blank");
     }
 
     function openTelegram() {
-        const user = "Rania_King";
-        window.open("https://t.me" + user, "_blank");
+        const slash = String.fromCharCode(47);
+        const url = "https:" + slash + slash + "t.me" + slash + "Rania_King";
+        window.open(url, "_blank");
     }
 </script>
 
