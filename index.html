@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>موقعي الرسمي | آرثر</title>
+    <title>منصة آرثر | الرئيسية</title>
     <style>
         body {
             font-family: system-ui, -apple-system, sans-serif;
@@ -12,37 +12,96 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             min-height: 100vh;
             margin: 0;
-            padding: 40px 20px;
+            padding: 20px;
             box-sizing: border-box;
             text-align: center;
+        }
+        .container {
+            max-width: 550px;
+            width: 100%;
         }
         .card {
             background-color: #1e293b;
             padding: 35px;
             border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            max-width: 500px;
-            width: 100%;
-            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            margin-bottom: 20px;
             border: 1px solid #334155;
+            animation: fadeIn 0.3s ease-in-out;
         }
-        h1, h2 { margin-top: 0; margin-bottom: 12px; color: #38bdf8; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1, h2 { margin-top: 0; color: #38bdf8; }
         p { color: #cbd5e1; line-height: 1.7; margin-bottom: 25px; }
-        .btn {
+        
+        /* الأزرار الرئيسية */
+        .btn-primary {
             display: inline-block;
             background-color: #38bdf8;
             color: #0f172a;
-            padding: 12px 24px;
-            border-radius: 8px;
+            padding: 14px 36px;
+            border-radius: 10px;
             text-decoration: none;
             font-weight: bold;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
             transition: 0.2s;
         }
-        .btn:hover { background-color: #7dd3fc; transform: translateY(-2px); }
-        
-        /* تنسيق أزرار التواصل */
+        .btn-primary:hover { background-color: #7dd3fc; transform: scale(1.03); }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #94a3b8;
+            border: 1px solid #475569;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .btn-secondary:hover { color: #ffffff; border-color: #ffffff; }
+
+        /* شبكة الخيارات */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: right;
+        }
+        .option-box {
+            background-color: #0f172a;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            text-decoration: none;
+            color: white;
+            transition: 0.2s;
+            display: block;
+        }
+        .option-box:hover {
+            border-color: #38bdf8;
+            transform: translateX(-5px);
+        }
+        .option-title {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-bottom: 5px;
+        }
+        .option-desc {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        /* أزرار التواصل */
         .social-links {
             display: flex;
             justify-content: center;
@@ -52,36 +111,81 @@
         .social-btn {
             background-color: #334155;
             color: #f8fafc;
-            padding: 10px 18px;
+            padding: 10px 20px;
             border-radius: 8px;
             text-decoration: none;
             font-size: 0.95rem;
             font-weight: 500;
             transition: 0.2s;
         }
-        .social-btn:hover { background-color: #38bdf8; color: #0f172a; }
+        .social-btn.whatsapp:hover { background-color: #25D366; color: #0f172a; }
+        .social-btn.telegram:hover { background-color: #26A5E4; color: #0f172a; }
+
+        /* إخفاء الصفحات غير النشطة */
+        .hidden { display: none; }
     </style>
 </head>
 <body>
 
-    <!-- القسم الأول: البوت -->
-    <div class="card">
-        <h1>اسم البوت هنا</h1>
-        <p>أهلاً بك في الموقع الرسمي لبوتي. هنا سأضيف جميع مميزاتي وأفكاري المستقبلية قريباً.</p>
-        <a href="#" class="btn">جرب البوت الآن</a>
-    </div>
+<div class="container">
 
-    <!-- القسم الثاني: من أنا والتواصل -->
-    <div class="card">
-        <h2>من أنا؟</h2>
-        <p>مرحباً! أنا <strong>آرثر</strong>، شغوف بالتقنية والبرمجة وتطوير البوتات الذكية. أبني هنا مساحتي الخاصة لمشاركة مشاريعي وأفكاري الجديدة.</p>
-        
-        <div class="social-links">
-            <a href="https://wa.me" target="_blank" class="social-btn">واتساب</a>
-            <a href="https://t.me" target="_blank" class="social-btn">تيليجرام</a>
-            <a href="https://instagram.com" target="_blank" class="social-btn">إنستغرام</a>
+    <!-- 1. الصفحة الرئيسية -->
+    <div id="home-page">
+        <div class="card">
+            <h1>مرحباً بك في منصتي</h1>
+            <p>مساحتي الرقمية الخاصة لتشغيل البوتات، أدوات المطورين، ومشاريعي القادمة.</p>
+            <button class="btn-primary" onclick="showPage('options-page')">ابدأ الآن ←</button>
+        </div>
+
+        <div class="card">
+            <h2>من أنا؟</h2>
+            <p>أنا <strong>آرثر</strong>، مهتم بالبرمجة وتطوير البوتات والأفكار التقنية الحديثة. تواصل معي مباشرة عبر:</p>
+            <div class="social-links">
+                <a href="https://wa.me" target="_blank" class="social-btn whatsapp">واتساب</a>
+                <a href="https://t.me" target="_blank" class="social-btn telegram">تيليجرام</a>
+            </div>
         </div>
     </div>
+
+    <!-- 2. صفحة الخيارات (تظهر عند الضغط على ابدأ) -->
+    <div id="options-page" class="hidden">
+        <div class="card">
+            <h2>اختر وجهتك</h2>
+            <p>حدد القسم الذي تود الدخول إليه:</p>
+            
+            <div class="options-grid">
+                <!-- الخيار الأول: تنصيب البوت -->
+                <a href="#" class="option-box" onclick="alert('سنربط هنا صفحة تنصيب البوت قريباً!')">
+                    <div class="option-title">🤖 تنصيب البوت</div>
+                    <p class="option-desc">تشغيل وإعداد البوت الخاص بي بكل سهولة.</p>
+                </a>
+
+                <!-- الخيار الثاني: قسم المطور -->
+                <a href="#" class="option-box" onclick="alert('قسم المطورين والأكواد قيد التجهيز!')">
+                    <div class="option-title">💻 قسم المطورين</div>
+                    <p class="option-desc">أدوات برمجية، أكواد مفتوحة، وتحديثات النظام.</p>
+                </a>
+
+                <!-- الخيار الثالث: أفكار ومشاريع أخرى -->
+                <a href="#" class="option-box" onclick="alert('المزيد من الأفكار قادمة قريباً!')">
+                    <div class="option-title">🚀 مشاريع وأفكار أخرى</div>
+                    <p class="option-desc">تجارب تقنية وميزات جديدة يتم إضافتها باستمرار.</p>
+                </a>
+            </div>
+
+            <button class="btn-secondary" onclick="showPage('home-page')">→ العودة للرئيسية</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function showPage(pageId) {
+        document.getElementById('home-page').classList.add('hidden');
+        document.getElementById('options-page').classList.add('hidden');
+        document.getElementById(pageId).classList.remove('hidden');
+    }
+</script>
 
 </body>
 </html>
