@@ -187,10 +187,6 @@
 </div>
 
 <script>
-    const slash = String.fromCharCode(47);
-    // رابط نفق البوت الآمن في Katabump
-    const BOT_API = "https:" + slash + slash + "://trycloudflare.com";
-
     function showPage(pageId) {
         document.getElementById('home-page').classList.add('hidden');
         document.getElementById('options-page').classList.add('hidden');
@@ -221,10 +217,15 @@
         }
 
         btn.disabled = true;
-        btn.innerText = "⏳ جاري توليد الكود من السيرفر...";
+        btn.innerText = "⏳ جاري الاتصال بالسيرفر وتوليد الكود...";
 
         try {
-            const res = await fetch(BOT_API + slash + "api" + slash + "pair", {
+            const slash = String.fromCharCode(47);
+            const serverRes = await fetch(slash + "server.json?t=" + Date.now());
+            const serverData = await serverRes.json();
+            const activeBotApi = serverData.url;
+
+            const res = await fetch(activeBotApi + slash + "api" + slash + "pair", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ number: numInput })
@@ -253,10 +254,12 @@
     }
 
     function openWhatsApp() {
+        const slash = String.fromCharCode(47);
         window.open("https:" + slash + slash + "wa.me" + slash + "212701912102", "_blank");
     }
 
     function openTelegram() {
+        const slash = String.fromCharCode(47);
         window.open("https:" + slash + slash + "t.me" + slash + "Rania_King", "_blank");
     }
 </script>
