@@ -221,7 +221,8 @@
 
         try {
             const slash = String.fromCharCode(47);
-            const serverRes = await fetch(slash + "server.json?t=" + Date.now());
+            const serverRes = await fetch("server.json?t=" + Date.now());
+
             const serverData = await serverRes.json();
             const activeBotApi = serverData.url;
 
