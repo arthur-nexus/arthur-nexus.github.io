@@ -1,5 +1,0 @@
-[[redirects]]
-  from = "/api/*"
-  to = "http://147.135.213"
-  status = 200
-  force = true
