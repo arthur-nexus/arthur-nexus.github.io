@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة آرثر | الرئيسية</title>
+    <title>منصة آرثر | Arthur</title>
     <style>
         body {
             font-family: system-ui, -apple-system, sans-serif;
-            background-color: #0f172a;
-            color: #ffffff;
+            background: radial-gradient(circle at top, #1a1814 0%, #09090b 100%);
+            color: #f4f4f5;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -21,123 +21,120 @@
         }
         .container { max-width: 550px; width: 100%; }
         .card {
-            background-color: #1e293b;
-            padding: 35px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            background-color: #121215;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.08);
             margin-bottom: 20px;
-            border: 1px solid #334155;
-            animation: fadeIn 0.3s ease-in-out;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            animation: fadeIn 0.4s ease-out;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        h1, h2 { margin-top: 0; color: #38bdf8; }
-        p { color: #cbd5e1; line-height: 1.7; margin-bottom: 25px; }
-        
+        h1, h2 {
+            margin-top: 0;
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8020 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        h1 { font-size: 2rem; margin-bottom: 12px; }
+        h2 { font-size: 1.6rem; margin-bottom: 12px; }
+        p { color: #a1a1aa; line-height: 1.8; margin-bottom: 28px; font-size: 1.05rem; }
+        .avatar-wrapper {
+            position: relative;
+            width: 125px;
+            height: 125px;
+            margin: 0 auto 12px auto;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: transform 0.25s ease;
+        }
+        .avatar-wrapper:hover { transform: scale(1.05); }
+        .dev-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #d4af37;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+            background-color: #18181c;
+            display: block;
+        }
+        .upload-hint { font-size: 0.8rem; color: #d4af37; margin-bottom: 18px; display: block; cursor: pointer; }
         .btn-primary {
             display: inline-block;
-            background-color: #38bdf8;
-            color: #0f172a;
-            padding: 14px 36px;
-            border-radius: 10px;
+            background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
+            color: #09090b;
+            padding: 15px 42px;
+            border-radius: 12px;
             text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1rem;
+            font-weight: 800;
+            font-size: 1.15rem;
             border: none;
             cursor: pointer;
-            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+            transition: all 0.25s ease;
         }
-        .btn-primary:hover { background-color: #7dd3fc; transform: scale(1.03); }
-
+        .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4); }
         .btn-secondary {
             background-color: transparent;
-            color: #94a3b8;
-            border: 1px solid #475569;
-            padding: 10px 24px;
-            border-radius: 8px;
+            color: #a1a1aa;
+            border: 1px solid #27272a;
+            padding: 10px 26px;
+            border-radius: 10px;
             cursor: pointer;
-            margin-top: 15px;
+            margin-top: 20px;
             font-size: 0.95rem;
             transition: 0.2s;
         }
-        .btn-secondary:hover { color: #ffffff; border-color: #ffffff; }
-
-        .options-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            text-align: right;
-        }
+        .btn-secondary:hover { color: #d4af37; border-color: #d4af37; }
+        .options-grid { display: flex; flex-direction: column; gap: 15px; text-align: right; }
         .option-box {
-            background-color: #0f172a;
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid #334155;
+            background-color: #18181c;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid #27272a;
             color: white;
-            transition: 0.2s;
+            transition: all 0.25s ease;
             display: block;
             cursor: pointer;
         }
-        .option-box:hover { border-color: #38bdf8; transform: translateX(-5px); }
-        .option-title { font-size: 1.15rem; font-weight: bold; color: #38bdf8; margin-bottom: 5px; }
-        .option-desc { font-size: 0.9rem; color: #94a3b8; margin: 0; }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .social-btn {
-            border: none;
-            cursor: pointer;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-        .social-btn.whatsapp { background-color: #25D366; color: #0f172a; }
-        .social-btn.whatsapp:hover { background-color: #1ebe5d; }
-        
-        .social-btn.telegram { background-color: #26A5E4; color: #ffffff; }
-        .social-btn.telegram:hover { background-color: #1e8bc3; }
-
+        .option-box:hover { border-color: #d4af37; background-color: #1c1a15; transform: translateX(-6px); }
+        .option-title { font-size: 1.15rem; font-weight: bold; color: #e5c158; margin-bottom: 6px; }
+        .option-desc { font-size: 0.9rem; color: #a1a1aa; margin: 0; }
+        .social-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+        .social-btn { border: none; cursor: pointer; padding: 13px 26px; border-radius: 10px; font-size: 1rem; font-weight: bold; transition: 0.2s; }
+        .social-btn.whatsapp { background-color: #1f2922; color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3); }
+        .social-btn.whatsapp:hover { background-color: #25D366; color: #09090b; }
+        .social-btn.telegram { background-color: #1a2631; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .social-btn.telegram:hover { background-color: #26A5E4; color: #ffffff; }
         .status-badge {
             display: inline-block;
-            background-color: rgba(245, 158, 11, 0.15);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            padding: 6px 16px;
+            background-color: rgba(212, 175, 55, 0.1);
+            color: #e5c158;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 6px 18px;
             border-radius: 20px;
             font-size: 0.9rem;
             font-weight: bold;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
         }
-
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent); margin: 25px 0; }
         .hidden { display: none; }
     </style>
 </head>
 <body>
-
 <div class="container">
 
     <div id="home-page">
         <div class="card">
+            <div class="status-badge">👑 عالم آرثر الرقمي</div>
             <h1>مرحباً بك في منصتي</h1>
-            <p>مساحتي الرقمية الخاصة لتشغيل البوتات، أدوات المطورين، ومشاريعي القادمة.</p>
+            <p>مساحتي الخاصة لتشغيل البوتات، أدوات التطوير، ومشاريعي القادمة بأسلوب استثنائي.</p>
             <button class="btn-primary" onclick="showPage('options-page')">ابدأ الآن ←</button>
-        </div>
-
-        <div class="card">
-            <h2>من أنا؟</h2>
-            <p>أنا <strong>آرثر</strong>، مهتم بالبرمجة وتطوير البوتات والأفكار التقنية الحديثة. تواصل معي مباشرة عبر:</p>
-            <div class="social-links">
-                <button class="social-btn whatsapp" onclick="openWhatsApp()">تواصل واتساب</button>
-                <button class="social-btn telegram" onclick="openTelegram()">تواصل تيليجرام</button>
-            </div>
         </div>
     </div>
 
@@ -145,25 +142,40 @@
         <div class="card">
             <h2>اختر وجهتك</h2>
             <p>حدد القسم الذي تود الدخول إليه:</p>
-            
             <div class="options-grid">
                 <div class="option-box" onclick="openDevPage('🤖 تنصيب البوت')">
                     <div class="option-title">🤖 تنصيب البوت</div>
                     <p class="option-desc">تشغيل وإعداد البوت الخاص بي بكل سهولة.</p>
                 </div>
-
-                <div class="option-box" onclick="openDevPage('💻 قسم المطورين')">
+                <div class="option-box" onclick="showPage('developer-page')">
                     <div class="option-title">💻 قسم المطورين</div>
-                    <p class="option-desc">أدوات برمجية، أكواد مفتوحة، وتحديثات النظام.</p>
+                    <p class="option-desc">التعريف بالمطور آرثر، وسائل التواصل المباشر، والأدوات.</p>
                 </div>
-
                 <div class="option-box" onclick="openDevPage('🚀 مشاريع وأفكار أخرى')">
                     <div class="option-title">🚀 مشاريع وأفكار أخرى</div>
                     <p class="option-desc">تجارب تقنية وميزات جديدة يتم إضافتها باستمرار.</p>
                 </div>
             </div>
-
             <button class="btn-secondary" onclick="showPage('home-page')">→ العودة للرئيسية</button>
+        </div>
+    </div>
+
+    <div id="developer-page" class="hidden">
+        <div class="card">
+            <div class="avatar-wrapper" onclick="document.getElementById('avatar-input').click()">
+                <img id="dev-avatar-img" src="https://ui-avatars.com" alt="آرثر" class="dev-avatar">
+            </div>
+            <span class="upload-hint" onclick="document.getElementById('avatar-input').click()">📷 اضغط على الصورة لتغييرها</span>
+            <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="previewAvatar(event)">
+            <div class="status-badge">💻 المطور</div>
+            <h2>من أنا؟</h2>
+            <p>أنا <strong style="color: #e5c158;">آرثر</strong>، شغوف بعالم البرمجة وتطوير البوتات الذكية وبناء الأفكار التقنية الحديثة. يسعدني تواصلك معي مباشرة عبر حساباتي الرسمية:</p>
+            <div class="social-links">
+                <button class="social-btn whatsapp" onclick="openWhatsApp()">تواصل واتساب</button>
+                <button class="social-btn telegram" onclick="openTelegram()">تواصل تيليجرام</button>
+            </div>
+            <div class="divider"></div>
+            <button class="btn-secondary" onclick="showPage('options-page')">→ العودة للخيارات</button>
         </div>
     </div>
 
@@ -179,9 +191,30 @@
 </div>
 
 <script>
+    window.onload = function() {
+        const savedAvatar = localStorage.getItem('arthur_avatar');
+        if (savedAvatar) {
+            document.getElementById('dev-avatar-img').src = savedAvatar;
+        }
+    };
+
+    function previewAvatar(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgData = e.target.result;
+                document.getElementById('dev-avatar-img').src = imgData;
+                try { localStorage.setItem('arthur_avatar', imgData); } catch (err) {}
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
     function showPage(pageId) {
         document.getElementById('home-page').classList.add('hidden');
         document.getElementById('options-page').classList.add('hidden');
+        document.getElementById('developer-page').classList.add('hidden');
         document.getElementById('dev-page').classList.add('hidden');
         document.getElementById(pageId).classList.remove('hidden');
     }
@@ -203,6 +236,5 @@
         window.open(url, "_blank");
     }
 </script>
-
 </body>
 </html>
