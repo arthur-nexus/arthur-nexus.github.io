@@ -39,7 +39,6 @@
         h1, h2 { margin-top: 0; color: #38bdf8; }
         p { color: #cbd5e1; line-height: 1.7; margin-bottom: 25px; }
         
-        /* الأزرار الرئيسية */
         .btn-primary {
             display: inline-block;
             background-color: #38bdf8;
@@ -59,16 +58,15 @@
             background-color: transparent;
             color: #94a3b8;
             border: 1px solid #475569;
-            padding: 10px 20px;
+            padding: 10px 24px;
             border-radius: 8px;
             cursor: pointer;
             margin-top: 15px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             transition: 0.2s;
         }
         .btn-secondary:hover { color: #ffffff; border-color: #ffffff; }
 
-        /* شبكة الخيارات */
         .options-grid {
             display: flex;
             flex-direction: column;
@@ -84,6 +82,7 @@
             color: white;
             transition: 0.2s;
             display: block;
+            cursor: pointer;
         }
         .option-box:hover {
             border-color: #38bdf8;
@@ -101,7 +100,6 @@
             margin: 0;
         }
 
-        /* أزرار التواصل */
         .social-links {
             display: flex;
             justify-content: center;
@@ -111,17 +109,31 @@
         .social-btn {
             background-color: #334155;
             color: #f8fafc;
-            padding: 10px 20px;
+            padding: 12px 24px;
             border-radius: 8px;
             text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
+            font-size: 1rem;
+            font-weight: bold;
             transition: 0.2s;
         }
-        .social-btn.whatsapp:hover { background-color: #25D366; color: #0f172a; }
-        .social-btn.telegram:hover { background-color: #26A5E4; color: #0f172a; }
+        .social-btn.whatsapp { background-color: #25D366; color: #0f172a; }
+        .social-btn.whatsapp:hover { background-color: #1ebe5d; }
+        
+        .social-btn.telegram { background-color: #26A5E4; color: #ffffff; }
+        .social-btn.telegram:hover { background-color: #1e8bc3; }
 
-        /* إخفاء الصفحات غير النشطة */
+        .status-badge {
+            display: inline-block;
+            background-color: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
         .hidden { display: none; }
     </style>
 </head>
@@ -141,39 +153,46 @@
             <h2>من أنا؟</h2>
             <p>أنا <strong>آرثر</strong>، مهتم بالبرمجة وتطوير البوتات والأفكار التقنية الحديثة. تواصل معي مباشرة عبر:</p>
             <div class="social-links">
-                <a href="https://wa.me" target="_blank" class="social-btn whatsapp">واتساب</a>
-                <a href="https://t.me" target="_blank" class="social-btn telegram">تيليجرام</a>
+                <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp">تواصل واتساب</a>
+                <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-btn telegram">تواصل تيليجرام</a>
             </div>
         </div>
     </div>
 
-    <!-- 2. صفحة الخيارات (تظهر عند الضغط على ابدأ) -->
+    <!-- 2. صفحة الخيارات -->
     <div id="options-page" class="hidden">
         <div class="card">
             <h2>اختر وجهتك</h2>
             <p>حدد القسم الذي تود الدخول إليه:</p>
             
             <div class="options-grid">
-                <!-- الخيار الأول: تنصيب البوت -->
-                <a href="#" class="option-box" onclick="alert('سنربط هنا صفحة تنصيب البوت قريباً!')">
+                <div class="option-box" onclick="openDevPage('🤖 تنصيب البوت')">
                     <div class="option-title">🤖 تنصيب البوت</div>
                     <p class="option-desc">تشغيل وإعداد البوت الخاص بي بكل سهولة.</p>
-                </a>
+                </div>
 
-                <!-- الخيار الثاني: قسم المطور -->
-                <a href="#" class="option-box" onclick="alert('قسم المطورين والأكواد قيد التجهيز!')">
+                <div class="option-box" onclick="openDevPage('💻 قسم المطورين')">
                     <div class="option-title">💻 قسم المطورين</div>
                     <p class="option-desc">أدوات برمجية، أكواد مفتوحة، وتحديثات النظام.</p>
-                </a>
+                </div>
 
-                <!-- الخيار الثالث: أفكار ومشاريع أخرى -->
-                <a href="#" class="option-box" onclick="alert('المزيد من الأفكار قادمة قريباً!')">
+                <div class="option-box" onclick="openDevPage('🚀 مشاريع وأفكار أخرى')">
                     <div class="option-title">🚀 مشاريع وأفكار أخرى</div>
                     <p class="option-desc">تجارب تقنية وميزات جديدة يتم إضافتها باستمرار.</p>
-                </a>
+                </div>
             </div>
 
             <button class="btn-secondary" onclick="showPage('home-page')">→ العودة للرئيسية</button>
+        </div>
+    </div>
+
+    <!-- 3. شاشة تحت التطوير -->
+    <div id="dev-page" class="hidden">
+        <div class="card">
+            <div class="status-badge">🚧 قيد التطوير حالياً</div>
+            <h2 id="dev-title">اسم القسم</h2>
+            <p>نعمل حالياً على بناء وتجهيز هذا القسم بأفضل شكل ممكن. سيتوفر قريباً بإذن الله!</p>
+            <button class="btn-secondary" onclick="showPage('options-page')">→ العودة للخيارات</button>
         </div>
     </div>
 
@@ -183,7 +202,13 @@
     function showPage(pageId) {
         document.getElementById('home-page').classList.add('hidden');
         document.getElementById('options-page').classList.add('hidden');
+        document.getElementById('dev-page').classList.add('hidden');
         document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    function openDevPage(sectionName) {
+        document.getElementById('dev-title').innerText = sectionName;
+        showPage('dev-page');
     }
 </script>
 
