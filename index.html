@@ -43,27 +43,19 @@
         h1 { font-size: 2rem; margin-bottom: 12px; }
         h2 { font-size: 1.6rem; margin-bottom: 12px; }
         p { color: #a1a1aa; line-height: 1.8; margin-bottom: 28px; font-size: 1.05rem; }
-        .avatar-wrapper {
-            position: relative;
+        .dev-avatar {
             width: 125px;
             height: 125px;
-            margin: 0 auto 12px auto;
-            cursor: pointer;
-            border-radius: 50%;
-            transition: transform 0.25s ease;
-        }
-        .avatar-wrapper:hover { transform: scale(1.05); }
-        .dev-avatar {
-            width: 100%;
-            height: 100%;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid #d4af37;
             box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
             background-color: #18181c;
             display: block;
+            margin: 0 auto 20px auto;
+            pointer-events: none;
+            user-select: none;
         }
-        .upload-hint { font-size: 0.8rem; color: #d4af37; margin-bottom: 18px; display: block; cursor: pointer; }
         .btn-primary {
             display: inline-block;
             background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
@@ -162,11 +154,7 @@
 
     <div id="developer-page" class="hidden">
         <div class="card">
-            <div class="avatar-wrapper" onclick="document.getElementById('avatar-input').click()">
-                <img id="dev-avatar-img" src="https://ui-avatars.com" alt="آرثر" class="dev-avatar">
-            </div>
-            <span class="upload-hint" onclick="document.getElementById('avatar-input').click()">📷 اضغط على الصورة لتغييرها</span>
-            <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="previewAvatar(event)">
+            <img src="me.jpg" alt="آرثر" class="dev-avatar" onerror="if(this.src.indexOf('me.jpg')!==-1){this.src='me.png';}else{this.src='https://ui-avatars.com';}">
             <div class="status-badge">💻 المطور</div>
             <h2>من أنا؟</h2>
             <p>أنا <strong style="color: #e5c158;">آرثر</strong>، شغوف بعالم البرمجة وتطوير البوتات الذكية وبناء الأفكار التقنية الحديثة. يسعدني تواصلك معي مباشرة عبر حساباتي الرسمية:</p>
@@ -191,26 +179,6 @@
 </div>
 
 <script>
-    window.onload = function() {
-        const savedAvatar = localStorage.getItem('arthur_avatar');
-        if (savedAvatar) {
-            document.getElementById('dev-avatar-img').src = savedAvatar;
-        }
-    };
-
-    function previewAvatar(event) {
-        const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const imgData = e.target.result;
-                document.getElementById('dev-avatar-img').src = imgData;
-                try { localStorage.setItem('arthur_avatar', imgData); } catch (err) {}
-            };
-            reader.readAsDataURL(file);
-        }
-    }
-
     function showPage(pageId) {
         document.getElementById('home-page').classList.add('hidden');
         document.getElementById('options-page').classList.add('hidden');
