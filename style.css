@@ -512,3 +512,118 @@ p {
     .dev-avatar { width: 110px; height: 110px; }
     .social-btn { flex: 1; min-width: 130px; }
 }
+/* ===== بطاقات المشاريع (تصميم مختلف عن خيارات القائمة) ===== */
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: right;
+}
+
+.project-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    text-decoration: none;
+    background: linear-gradient(145deg, #1a1a20 0%, #15151a 100%);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #27272a;
+    color: #fff;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: linear-gradient(180deg, #f3e5ab, #aa8020);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-card:hover {
+    border-color: rgba(212, 175, 55, 0.6);
+    background: linear-gradient(145deg, #1f1c15 0%, #1a1812 100%);
+    transform: translateX(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.1);
+}
+
+.project-card:hover::before { opacity: 1; }
+
+.project-card.project-soon {
+    cursor: default;
+    opacity: 0.75;
+}
+
+.project-card.project-soon:hover {
+    transform: none;
+    border-color: #27272a;
+    background: linear-gradient(145deg, #1a1a20 0%, #15151a 100%);
+}
+
+.project-card.project-soon:hover::before { opacity: 0; }
+
+.project-icon {
+    font-size: 2.2rem;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 14px;
+}
+
+.project-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.project-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #e5c158;
+    margin: 0;
+    background: none;
+    -webkit-text-fill-color: #e5c158;
+}
+
+.project-desc {
+    font-size: 0.88rem;
+    color: #a1a1aa;
+    margin: 0 0 10px 0;
+    line-height: 1.6;
+}
+
+.project-link {
+    font-size: 0.85rem;
+    color: #e5c158;
+    font-weight: 700;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.project-card:hover .project-link { transform: translateX(-4px); }
+
+.project-link.muted {
+    color: #52525b;
+    font-weight: 500;
+}
