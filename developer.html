@@ -3,30 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
     <title>المطور آرثر | Arthur Nexus</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="container">
     <div class="card">
-        <img src="me.jpg" alt="آرثر" class="dev-avatar" onerror="if(this.src.indexOf('me.jpg')!==-1){this.src='me.png';}else{this.src='https://ui-avatars.com';}">
+        <img 
+            src="me.jpg" 
+            alt="آرثر" 
+            class="dev-avatar" 
+            onerror="if(this.src.indexOf('me.jpg')!==-1){this.src='me.png';}else{this.src='https://ui-avatars.com/api/?name=Arthur&background=d4af37&color=0a0a0c&size=200';}"
+        >
         <div class="status-badge">💻 المطور</div>
         <h2>من أنا؟</h2>
-        <p>أنا <strong style="color: #e5c158;">آرثر</strong>، شغوف بعالم البرمجة وتطوير البوتات الذكية وبناء الأفكار التقنية الحديثة. يسعدني تواصلك معي مباشرة عبر حساباتي الرسمية:</p>
+        <p>
+            أنا <strong style="color: #e5c158;">آرثر</strong>، شغوف بعالم البرمجة
+            وتطوير البوتات الذكية وبناء الأفكار التقنية الحديثة.
+            يسعدني تواصلك معي مباشرة عبر حساباتي الرسمية:
+        </p>
+
+        <!-- ===== روابط التواصل ===== -->
         <div class="social-links">
-            <button class="social-btn whatsapp" onclick="openWhatsApp()">تواصل واتساب</button>
-            <button class="social-btn telegram" onclick="openTelegram()">تواصل تيليجرام</button>
+            <button class="social-btn whatsapp" onclick="openWhatsApp()">💬 تواصل واتساب</button>
+            <button class="social-btn telegram" onclick="openTelegram()">✈️ تواصل تيليجرام</button>
         </div>
+
         <div class="divider"></div>
         <a href="index.html" class="btn-secondary">→ العودة للرئيسية</a>
     </div>
 </div>
 
 <script>
+    /* ===== فتح واتساب ===== */
     function openWhatsApp() {
         const slash = String.fromCharCode(47);
         window.open("https:" + slash + slash + "wa.me" + slash + "212701912102", "_blank");
     }
+
+    /* ===== فتح تيليجرام ===== */
     function openTelegram() {
         const slash = String.fromCharCode(47);
         window.open("https:" + slash + slash + "t.me" + slash + "Rania_King", "_blank");
