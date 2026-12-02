@@ -9,13 +9,15 @@
 </head>
 <body>
 <div class="container">
+    <!-- ===== شاشة الترحيب ===== -->
     <div id="home-card" class="card">
         <div class="status-badge">👑 عالم آرثر الرقمي</div>
         <h1>مرحباً بك في منصتي</h1>
         <p>حياك الله في منصة <strong style="color: #e5c158;">آرثر</strong>. وجهتك الأولى للبوتات الذكية والأدوات التقنية الحديثة.</p>
-        <button class="btn-primary" style="width: 100%;" onclick="document.getElementById('home-card').classList.add('hidden'); document.getElementById('menu-card').classList.remove('hidden');">ابدأ الآن ←</button>
+        <button class="btn-primary" style="width: 100%;" onclick="showMenu()">ابدأ الآن ←</button>
     </div>
 
+    <!-- ===== القائمة ===== -->
     <div id="menu-card" class="card hidden">
         <div class="status-badge">🧭 اختر وجهتك</div>
         <h2>إلى أين تريد الذهاب؟</h2>
@@ -34,8 +36,29 @@
                 <p class="option-desc">التعريف بالمطور آرثر، وسائل التواصل المباشر، والحسابات الرسمية.</p>
             </a>
         </div>
-        <button class="btn-secondary" onclick="document.getElementById('menu-card').classList.add('hidden'); document.getElementById('home-card').classList.remove('hidden');">→ العودة للرئيسية</button>
+        <button class="btn-secondary" onclick="goHome()">→ العودة للرئيسية</button>
     </div>
 </div>
+
+<script>
+    /* ===== التبديل بين الشاشتين ===== */
+    function showMenu() {
+        document.getElementById('home-card').classList.add('hidden');
+        document.getElementById('menu-card').classList.remove('hidden');
+    }
+
+    function goHome() {
+        document.getElementById('menu-card').classList.add('hidden');
+        document.getElementById('home-card').classList.remove('hidden');
+    }
+
+    /* ===== عند فتح الصفحة: إذا الرابط فيه ?view=menu اعرض القائمة مباشرة ===== */
+    window.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('view') === 'menu') {
+            showMenu();
+        }
+    });
+</script>
 </body>
 </html>
