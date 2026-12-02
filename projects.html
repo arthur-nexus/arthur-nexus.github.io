@@ -4,34 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
-    <title>المطور آرثر | Arthur Nexus</title>
+    <title>مشاريع آرثر | Arthur Nexus</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="container">
     <div class="card">
-        <img src="me.jpg" alt="آرثر" class="dev-avatar" onerror="if(this.src.indexOf('me.jpg')!==-1){this.src='me.png';}else{this.src='https://ui-avatars.com/api/?name=Arthur&background=d4af37&color=0a0a0c&size=200';}">
-        <div class="status-badge">💻 المطور</div>
-        <h2>من أنا؟</h2>
-        <p>أنا <strong style="color: #e5c158;">آرثر</strong>، شغوف بعالم البرمجة وتطوير البوتات الذكية وبناء الأفكار التقنية الحديثة. يسعدني تواصلك معي مباشرة عبر حساباتي الرسمية:</p>
-        <div class="social-links">
-            <button class="social-btn whatsapp" onclick="openWhatsApp()">💬 تواصل واتساب</button>
-            <button class="social-btn telegram" onclick="openTelegram()">✈️ تواصل تيليجرام</button>
+        <div class="status-badge">🚀 مختبر أفكار آرثر</div>
+        <h2>مشاريعي وأدواتي</h2>
+        <p>مجموعة من المشاريع والأدوات البرمجية التي أعمل على تطويرها:</p>
+
+        <!-- ===== بطاقات المشاريع ===== -->
+        <div class="projects-list">
+
+            <!-- مشروع 1 -->
+            <a href="install.html" class="project-card">
+                <div class="project-icon">👑</div>
+                <div class="project-body">
+                    <div class="project-header">
+                        <h3 class="project-name">Arthur Bot Cloud</h3>
+                        <span class="tag-live">شغال 24/7</span>
+                    </div>
+                    <p class="project-desc">نظام استضافة بوتات واتساب الفرعية عبر كود الربط السريع بدون الحاجة لتشغيل هاتفك.</p>
+                    <span class="project-link">جرّب الآن ←</span>
+                </div>
+            </a>
+
+            <!-- مشروع 2 -->
+            <a href="install.html" class="project-card">
+                <div class="project-icon">📡</div>
+                <div class="project-body">
+                    <div class="project-header">
+                        <h3 class="project-name">رادار فحص الجلسات</h3>
+                        <span class="tag-live">متاح</span>
+                    </div>
+                    <p class="project-desc">أداة فورية للتحقق من حالة اتصال رقمك بالسيرفر السحابي في أي وقت.</p>
+                    <span class="project-link">افتح الأداة ←</span>
+                </div>
+            </a>
+
+            <!-- مشروع 3 (قريباً) -->
+            <div class="project-card project-soon">
+                <div class="project-icon">🧠</div>
+                <div class="project-body">
+                    <div class="project-header">
+                        <h3 class="project-name">مساعد الذكاء الاصطناعي</h3>
+                        <span class="tag-soon">قريباً</span>
+                    </div>
+                    <p class="project-desc">أداة تفاعلية قادمة للرد الذكي وتوليد المحتوى مباشرة من المنصة.</p>
+                    <span class="project-link muted">قيد التطوير...</span>
+                </div>
+            </div>
+
         </div>
+
         <div class="divider"></div>
-        <a href="index.html" class="btn-secondary">→ العودة للرئيسية</a>
+        <a href="index.html?view=menu" class="btn-secondary">→ العودة للقائمة</a>
     </div>
 </div>
-
-<script>
-    function openWhatsApp() {
-        const slash = String.fromCharCode(47);
-        window.open("https:" + slash + slash + "wa.me" + slash + "212701912102", "_blank");
-    }
-    function openTelegram() {
-        const slash = String.fromCharCode(47);
-        window.open("https:" + slash + slash + "t.me" + slash + "Rania_King", "_blank");
-    }
-</script>
 </body>
 </html>
