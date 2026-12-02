@@ -13,30 +13,51 @@
         <div class="status-badge">⚡ نظام الربط المباشر والآمن</div>
         <h2>تنصيب بوت آرثر</h2>
         <p>أدخل رقم الواتساب الخاص بك مع رمز الدولة (بدون علامة +):</p>
+
+        <!-- ===== حقل الإدخال ===== -->
         <div class="input-group">
             <label class="input-label">رقم الهاتف (مثال: 212701912102)</label>
-            <input type="tel" id="wa-number" class="phone-input" placeholder="212701912102" inputmode="numeric">
+            <input 
+                type="tel" 
+                id="wa-number" 
+                class="phone-input" 
+                placeholder="212701912102"
+                inputmode="numeric"
+                autocomplete="tel"
+                maxlength="15"
+            >
         </div>
 
+        <!-- ===== الأزرار ===== -->
         <div class="btn-row">
             <button id="pair-btn" class="btn-primary" onclick="requestPairingCode()">🔑 استخراج كود الربط</button>
             <button id="status-btn" class="btn-outline" onclick="checkBotStatus()">📡 فحص الحالة</button>
         </div>
 
+        <!-- ===== نتيجة الفحص ===== -->
         <div id="status-result" class="status-pill hidden"></div>
 
+        <!-- ===== كود الربط ===== -->
         <div id="code-box" class="code-result hidden">
             <div style="color: #a1a1aa; font-size: 0.9rem;">كود الربط الخاص بك:</div>
             <div id="pair-code-display" class="pair-code-text">---- ----</div>
             <button class="btn-secondary" style="margin-top: 10px;" onclick="copyPairCode()">📋 نسخ الكود</button>
-            <p style="font-size: 0.85rem; margin-top: 14px; margin-bottom: 0;">افتح واتساب ⬅️ الأجهزة المرتبطة ⬅️ الربط برقم الهاتف وأدخل الكود.</p>
+            <p style="font-size: 0.85rem; margin-top: 14px; margin-bottom: 0; color: #a1a1aa;">
+                افتح واتساب ⬅️ الأجهزة المرتبطة ⬅️ الربط برقم الهاتف وأدخل الكود.
+            </p>
         </div>
 
+        <!-- ===== الأخطاء ===== -->
         <div id="error-box" style="color: #f87171; margin-top: 15px; font-size: 0.95rem;" class="hidden"></div>
 
+        <!-- ===== بطاقة الأمان ===== -->
         <div class="security-card">
             <div class="security-title">🛡️ الأمان والخصوصية أولاً</div>
-            <p class="security-desc">اتصالك مشفر بالكامل عبر بروتوكول <strong>HTTPS</strong>. لا يتم حفظ أي رسائل خاصة، ويمكنك إلغاء ربط البوت وحذف جلستك في أي لحظة من إعدادات الأجهزة المرتبطة في واتساب أو عبر أمر <code>.تنصيب حذف</code>.</p>
+            <p class="security-desc">
+                اتصالك مشفر بالكامل عبر بروتوكول <strong>HTTPS</strong>. لا يتم حفظ أي رسائل خاصة،
+                ويمكنك إلغاء ربط البوت وحذف جلستك في أي لحظة من إعدادات الأجهزة المرتبطة
+                في واتساب أو عبر أمر <code>.تنصيب حذف</code>.
+            </p>
         </div>
 
         <div class="divider"></div>
@@ -45,12 +66,14 @@
 </div>
 
 <script>
+    /* ===== جلب رابط السيرفر النشط ===== */
     async function getActiveServerUrl() {
         const res = await fetch("server.json?t=" + Date.now());
         const data = await res.json();
         return data.url;
     }
 
+    /* ===== استخراج كود الربط ===== */
     async function requestPairingCode() {
         const numInput = document.getElementById('wa-number').value.replace(/[^0-9]/g, '');
         const btn = document.getElementById('pair-btn');
@@ -80,6 +103,7 @@
                 body: JSON.stringify({ number: numInput })
             });
             const data = await res.json();
+
             if (data.success && data.code) {
                 document.getElementById('pair-code-display').innerText = data.code;
                 codeBox.classList.remove('hidden');
@@ -96,6 +120,7 @@
         }
     }
 
+    /* ===== فحص حالة البوت ===== */
     async function checkBotStatus() {
         const numInput = document.getElementById('wa-number').value.replace(/[^0-9]/g, '');
         const statusBtn = document.getElementById('status-btn');
@@ -137,6 +162,7 @@
         }
     }
 
+    /* ===== نسخ الكود ===== */
     function copyPairCode() {
         const code = document.getElementById('pair-code-display').innerText;
         navigator.clipboard.writeText(code.replace('-', ''));
