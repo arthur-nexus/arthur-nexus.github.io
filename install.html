@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
     <title>تنصيب البوت | Arthur Nexus</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,7 +15,7 @@
         <p>أدخل رقم الواتساب الخاص بك مع رمز الدولة (بدون علامة +):</p>
         <div class="input-group">
             <label class="input-label">رقم الهاتف (مثال: 212701912102)</label>
-            <input type="tel" id="wa-number" class="phone-input" placeholder="212701912102">
+            <input type="tel" id="wa-number" class="phone-input" placeholder="212701912102" inputmode="numeric">
         </div>
 
         <div class="btn-row">
@@ -27,8 +28,8 @@
         <div id="code-box" class="code-result hidden">
             <div style="color: #a1a1aa; font-size: 0.9rem;">كود الربط الخاص بك:</div>
             <div id="pair-code-display" class="pair-code-text">---- ----</div>
-            <button class="btn-secondary" style="margin-top: 8px;" onclick="copyPairCode()">📋 نسخ الكود</button>
-            <p style="font-size: 0.85rem; margin-top: 12px; margin-bottom: 0;">افتح واتساب ⬅️ الأجهزة المرتبطة ⬅️ الربط برقم الهاتف وأدخل الكود.</p>
+            <button class="btn-secondary" style="margin-top: 10px;" onclick="copyPairCode()">📋 نسخ الكود</button>
+            <p style="font-size: 0.85rem; margin-top: 14px; margin-bottom: 0;">افتح واتساب ⬅️ الأجهزة المرتبطة ⬅️ الربط برقم الهاتف وأدخل الكود.</p>
         </div>
 
         <div id="error-box" style="color: #f87171; margin-top: 15px; font-size: 0.95rem;" class="hidden"></div>
