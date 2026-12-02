@@ -1,23 +1,39 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a0a0c">
-    <title>مشاريع آرثر | Arthur Nexus</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#050505">
+<title>مشاريع آرثر | Arthur Nexus</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
+<canvas id="matrix-bg" aria-hidden="true"></canvas>
+
+<main class="container">
+    <header class="page-header">
+        <div class="brand">
+            <div class="brand-logo">🚀</div>
+            <div class="brand-text">
+                <h1>PROJECTS LAB</h1>
+                <p>ARTHUR · INNOVATION HUB</p>
+            </div>
+        </div>
+        <div class="version-tag">LAB / 03</div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-icon">◆</div>
+        <h2>مختبر الأفكار</h2>
+        <p>ARTHUR INNOVATION HUB</p>
+    </div>
+
     <div class="card">
         <div class="status-badge">🚀 مختبر أفكار آرثر</div>
         <h2>مشاريعي وأدواتي</h2>
         <p>مجموعة من المشاريع والأدوات البرمجية التي أعمل على تطويرها:</p>
 
-        <!-- ===== بطاقات المشاريع ===== -->
         <div class="projects-list">
-
-            <!-- مشروع 1 -->
             <a href="install.html" class="project-card">
                 <div class="project-icon">👑</div>
                 <div class="project-body">
@@ -30,7 +46,6 @@
                 </div>
             </a>
 
-            <!-- مشروع 2 -->
             <a href="install.html" class="project-card">
                 <div class="project-icon">📡</div>
                 <div class="project-body">
@@ -43,7 +58,6 @@
                 </div>
             </a>
 
-            <!-- مشروع 3 (قريباً) -->
             <div class="project-card project-soon">
                 <div class="project-icon">🧠</div>
                 <div class="project-body">
@@ -55,12 +69,69 @@
                     <span class="project-link muted">قيد التطوير...</span>
                 </div>
             </div>
-
         </div>
 
         <div class="divider"></div>
         <a href="index.html?view=menu" class="btn-secondary">→ العودة للقائمة</a>
     </div>
-</div>
+</main>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="index.html" style="text-decoration:none;">
+            <button style="width:100%;"><span>⌂</span>الرئيسية</button>
+        </a>
+        <a href="index.html?view=menu" style="text-decoration:none;">
+            <button style="width:100%;"><span>☰</span>القائمة</button>
+        </a>
+        <a href="install.html" style="text-decoration:none;">
+            <button style="width:100%;"><span>⚡</span>التنصيب</button>
+        </a>
+        <button class="active" data-page="projects"><span>◆</span>المشاريع</button>
+    </div>
+</nav>
+
+<script>
+(() => {
+    const canvas = document.getElementById('matrix-bg');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const chars = '01✦⌬✧01◈◆01';
+    const fontSize = 15;
+    let drops = [], width = 0, height = 0, frame = 0, running = true;
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth; height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drops = Array.from({length: Math.ceil(width / fontSize)}, () => Math.random() * (height / fontSize));
+    }
+    function draw() {
+        if (!running) return;
+        frame++;
+        if (frame % 2 === 0) {
+            ctx.fillStyle = 'rgba(5, 4, 0, 0.14)';
+            ctx.fillRect(0, 0, width, height);
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < drops.length; i++) {
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillStyle = Math.random() > 0.94 ? 'rgba(255, 215, 0, 0.85)' : 'rgba(212, 175, 55, 0.42)';
+                ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > height && Math.random() > 0.975) drops[i] = 0;
+                else drops[i] += 0.45 + Math.random() * 0.35;
+            }
+        }
+        requestAnimationFrame(draw);
+    }
+    document.addEventListener('visibilitychange', () => {
+        running = !document.hidden;
+        if (running) requestAnimationFrame(draw);
+    });
+    window.addEventListener('resize', resize, {passive: true});
+    resize(); draw();
+})();
+</script>
 </body>
 </html>
