@@ -1,64 +1,168 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a0a0c">
-    <title>منصة آرثر | Arthur Nexus</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#050505">
+<title>آرثر | Arthur Nexus</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
-    <!-- ===== شاشة الترحيب ===== -->
-    <div id="home-card" class="card">
-        <div class="status-badge">👑 عالم آرثر الرقمي</div>
-        <h1>مرحباً بك في منصتي</h1>
-        <p>حياك الله في منصة <strong style="color: #e5c158;">آرثر</strong>. وجهتك الأولى للبوتات الذكية والأدوات التقنية الحديثة.</p>
-        <button class="btn-primary" style="width: 100%;" onclick="showMenu()">ابدأ الآن ←</button>
+<canvas id="matrix-bg" aria-hidden="true"></canvas>
+
+<main class="container">
+    <!-- ===== رأس الصفحة ===== -->
+    <header class="page-header">
+        <div class="brand">
+            <div class="brand-logo">✦</div>
+            <div class="brand-text">
+                <h1>ARTHUR</h1>
+                <p>NEXUS · INTELLIGENT SYSTEM</p>
+            </div>
+        </div>
+        <div class="version-tag">NEXUS / 01</div>
+    </header>
+
+    <!-- ===== الهيرو ===== -->
+    <div class="hero">
+        <div class="hero-icon">⌬</div>
+        <h2>ARTHUR NEXUS</h2>
+        <p>ADVANCED BOT CONTROL INTERFACE</p>
     </div>
+
+    <!-- ===== الرئيسية ===== -->
+    <section class="page active" id="home">
+        <div class="card">
+            <div class="status-badge">👑 عالم آرثر الرقمي</div>
+            <h2>مرحباً بك في منصتي</h2>
+            <p>حياك الله في منصة <strong style="color: var(--gold-light);">آرثر</strong>. وجهتك الأولى للبوتات الذكية والأدوات التقنية الحديثة.</p>
+            <button class="btn-primary" style="width: 100%;" onclick="showPage('menu')">ابدأ الآن ←</button>
+        </div>
+    </section>
 
     <!-- ===== القائمة ===== -->
-    <div id="menu-card" class="card hidden">
-        <div class="status-badge">🧭 اختر وجهتك</div>
-        <h2>إلى أين تريد الذهاب؟</h2>
-        <p>حدد القسم الذي تود الدخول إليه:</p>
-        <div class="options-grid">
-            <a href="install.html" class="option-box">
-                <div class="option-title"><span>🤖 تنصيب البوت</span><span class="tag-live">مباشر</span></div>
-                <p class="option-desc">استخراج كود الربط، فحص حالة الاتصال، وتشغيل بوت آرثر 24/7.</p>
-            </a>
-            <a href="projects.html" class="option-box">
-                <div class="option-title"><span>🚀 مشاريع وأفكار أخرى</span><span class="tag-live">محدّث</span></div>
-                <p class="option-desc">معرض أدوات آرثر البرمجية والابتكارات التقنية المتجددة.</p>
-            </a>
-            <a href="developer.html" class="option-box">
-                <div class="option-title"><span>💻 قسم المطورين</span></div>
-                <p class="option-desc">التعريف بالمطور آرثر، وسائل التواصل المباشر، والحسابات الرسمية.</p>
-            </a>
+    <section class="page" id="menu">
+        <div class="card">
+            <div class="status-badge">🧭 اختر وجهتك</div>
+            <h2>إلى أين تريد الذهاب؟</h2>
+            <p>حدد القسم الذي تود الدخول إليه:</p>
+            <div class="options-grid">
+                <a href="install.html" class="option-box">
+                    <div class="option-title"><span>🤖 تنصيب البوت</span><span class="tag-live">مباشر</span></div>
+                    <p class="option-desc">استخراج كود الربط، فحص حالة الاتصال، وتشغيل بوت آرثر 24/7.</p>
+                </a>
+                <a href="projects.html" class="option-box">
+                    <div class="option-title"><span>🚀 مشاريع وأفكار أخرى</span><span class="tag-live">محدّث</span></div>
+                    <p class="option-desc">معرض أدوات آرثر البرمجية والابتكارات التقنية المتجددة.</p>
+                </a>
+                <a href="developer.html" class="option-box">
+                    <div class="option-title"><span>💻 قسم المطورين</span></div>
+                    <p class="option-desc">التعريف بالمطور آرثر، وسائل التواصل المباشر، والحسابات الرسمية.</p>
+                </a>
+            </div>
+            <button class="btn-secondary" onclick="showPage('home')">→ العودة للرئيسية</button>
         </div>
-        <button class="btn-secondary" onclick="goHome()">→ العودة للرئيسية</button>
+    </section>
+</main>
+
+<!-- ===== شريط التنقل السفلي ===== -->
+<nav class="nav">
+    <div class="nav-inner">
+        <button class="active" data-page="home" onclick="showPage('home', this)">
+            <span>⌂</span>الرئيسية
+        </button>
+        <button data-page="menu" onclick="showPage('menu', this)">
+            <span>☰</span>القائمة
+        </button>
+        <a href="install.html" style="text-decoration:none;">
+            <button style="width:100%;">
+                <span>⚡</span>التنصيب
+            </button>
+        </a>
+        <a href="developer.html" style="text-decoration:none;">
+            <button style="width:100%;">
+                <span>♛</span>المطور
+            </button>
+        </a>
     </div>
-</div>
+</nav>
 
 <script>
-    /* ===== التبديل بين الشاشتين ===== */
-    function showMenu() {
-        document.getElementById('home-card').classList.add('hidden');
-        document.getElementById('menu-card').classList.remove('hidden');
+    function showPage(id, button) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        const page = document.getElementById(id);
+        if (page) page.classList.add('active');
+
+        document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+        const navBtn = button || document.querySelector('.nav button[data-page="' + id + '"]');
+        if (navBtn) navBtn.classList.add('active');
     }
 
-    function goHome() {
-        document.getElementById('menu-card').classList.add('hidden');
-        document.getElementById('home-card').classList.remove('hidden');
-    }
-
-    /* ===== عند فتح الصفحة: إذا الرابط فيه ?view=menu اعرض القائمة مباشرة ===== */
+    // إذا الرابط فيه ?view=menu اعرض القائمة مباشرة
     window.addEventListener('DOMContentLoaded', () => {
         const params = new URLSearchParams(window.location.search);
         if (params.get('view') === 'menu') {
-            showMenu();
+            showPage('menu');
         }
     });
+</script>
+
+<!-- ===== مطر ذهبي رقمي ===== -->
+<script>
+(() => {
+    const canvas = document.getElementById('matrix-bg');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const chars = '01✦⌬✧01◈◆01';
+    const fontSize = 15;
+    let drops = [], width = 0, height = 0, frame = 0, running = true;
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drops = Array.from({length: Math.ceil(width / fontSize)}, () => Math.random() * (height / fontSize));
+    }
+
+    function draw() {
+        if (!running) return;
+        frame++;
+        if (frame % 2 === 0) {
+            ctx.fillStyle = 'rgba(5, 4, 0, 0.14)';
+            ctx.fillRect(0, 0, width, height);
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < drops.length; i++) {
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillStyle = Math.random() > 0.94
+                    ? 'rgba(255, 215, 0, 0.85)'
+                    : 'rgba(212, 175, 55, 0.42)';
+                ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                } else {
+                    drops[i] += 0.45 + Math.random() * 0.35;
+                }
+            }
+        }
+        requestAnimationFrame(draw);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        running = !document.hidden;
+        if (running) requestAnimationFrame(draw);
+    });
+
+    window.addEventListener('resize', resize, {passive: true});
+    resize();
+    draw();
+})();
 </script>
 </body>
 </html>
