@@ -1,33 +1,14 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#050505">
-<title>تنصيب البوت | Arthur Nexus</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>تنصيب البوت | Arthur Nexus</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="matrix-bg" aria-hidden="true"></canvas>
-
-<main class="container">
-    <header class="page-header">
-        <div class="brand">
-            <div class="brand-logo">⚡</div>
-            <div class="brand-text">
-                <h1>PAIRING GATE</h1>
-                <p>ARTHUR · SECURE CONNECTION</p>
-            </div>
-        </div>
-        <div class="version-tag">LINK / 02</div>
-    </header>
-
-    <div class="hero">
-        <div class="hero-icon">⌁</div>
-        <h2>ربط واتساب</h2>
-        <p>SECURE PAIRING INTERFACE</p>
-    </div>
-
+<div class="container">
     <div class="card">
         <div class="status-badge">⚡ نظام الربط المباشر والآمن</div>
         <h2>تنصيب بوت آرثر</h2>
@@ -35,15 +16,7 @@
 
         <div class="input-group">
             <label class="input-label">رقم الهاتف (مثال: 212701912102)</label>
-            <input 
-                type="tel" 
-                id="wa-number" 
-                class="phone-input" 
-                placeholder="212701912102"
-                inputmode="numeric"
-                autocomplete="tel"
-                maxlength="15"
-            >
+            <input type="tel" id="wa-number" class="phone-input" placeholder="212701912102" inputmode="numeric" maxlength="15">
         </div>
 
         <div class="btn-row">
@@ -54,44 +27,23 @@
         <div id="status-result" class="status-pill hidden"></div>
 
         <div id="code-box" class="code-result hidden">
-            <div style="color: var(--text-dim); font-size: 0.9rem;">كود الربط الخاص بك:</div>
+            <div style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 8px;">كود الربط الخاص بك:</div>
             <div id="pair-code-display" class="pair-code-text">---- ----</div>
-            <button class="btn-secondary" style="margin-top: 10px;" onclick="copyPairCode()">📋 نسخ الكود</button>
-            <p style="font-size: 0.85rem; margin-top: 14px; margin-bottom: 0; color: var(--text-dim);">
-                افتح واتساب ⬅️ الأجهزة المرتبطة ⬅️ الربط برقم الهاتف وأدخل الكود.
-            </p>
+            <button class="btn-secondary" style="margin-top: 12px;" onclick="copyPairCode()">📋 نسخ الكود</button>
+            <p style="font-size: 0.85rem; margin-top: 16px; margin-bottom: 0; color: var(--text-dim);">افتح واتساب ⬅️ الأجهزة المرتبطة ⬅️ الربط برقم الهاتف وأدخل الكود.</p>
         </div>
 
-        <div id="error-box" style="color: var(--red); margin-top: 15px; font-size: 0.95rem;" class="hidden"></div>
+        <div id="error-box" style="color: var(--red); margin-top: 16px; font-size: 0.95rem;" class="hidden"></div>
 
         <div class="security-card">
             <div class="security-title">🛡️ الأمان والخصوصية أولاً</div>
-            <p class="security-desc">
-                اتصالك مشفر بالكامل عبر بروتوكول <strong>HTTPS</strong>. لا يتم حفظ أي رسائل خاصة،
-                ويمكنك إلغاء ربط البوت وحذف جلستك في أي لحظة من إعدادات الأجهزة المرتبطة
-                في واتساب أو عبر أمر <code>.تنصيب حذف</code>.
-            </p>
+            <p class="security-desc">اتصالك مشفر بالكامل عبر بروتوكول <strong>HTTPS</strong>. لا يتم حفظ أي رسائل خاصة، ويمكنك إلغاء ربط البوت وحذف جلستك في أي لحظة من إعدادات الأجهزة المرتبطة في واتساب أو عبر أمر <code>.تنصيب حذف</code>.</p>
         </div>
 
         <div class="divider"></div>
         <a href="index.html?view=menu" class="btn-secondary">→ العودة للقائمة</a>
     </div>
-</main>
-
-<nav class="nav">
-    <div class="nav-inner">
-        <a href="index.html" style="text-decoration:none;">
-            <button style="width:100%;"><span>⌂</span>الرئيسية</button>
-        </a>
-        <a href="index.html?view=menu" style="text-decoration:none;">
-            <button style="width:100%;"><span>☰</span>القائمة</button>
-        </a>
-        <button class="active" data-page="install"><span>⚡</span>التنصيب</button>
-        <a href="developer.html" style="text-decoration:none;">
-            <button style="width:100%;"><span>♛</span>المطور</button>
-        </a>
-    </div>
-</nav>
+</div>
 
 <script>
     async function getActiveServerUrl() {
@@ -192,49 +144,6 @@
         navigator.clipboard.writeText(code.replace('-', ''));
         alert("تم نسخ الكود: " + code);
     }
-</script>
-
-<script>
-(() => {
-    const canvas = document.getElementById('matrix-bg');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const chars = '01✦⌬✧01◈◆01';
-    const fontSize = 15;
-    let drops = [], width = 0, height = 0, frame = 0, running = true;
-    function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        width = window.innerWidth; height = window.innerHeight;
-        canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
-        canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        drops = Array.from({length: Math.ceil(width / fontSize)}, () => Math.random() * (height / fontSize));
-    }
-    function draw() {
-        if (!running) return;
-        frame++;
-        if (frame % 2 === 0) {
-            ctx.fillStyle = 'rgba(5, 4, 0, 0.14)';
-            ctx.fillRect(0, 0, width, height);
-            ctx.font = fontSize + 'px monospace';
-            for (let i = 0; i < drops.length; i++) {
-                const char = chars[Math.floor(Math.random() * chars.length)];
-                ctx.fillStyle = Math.random() > 0.94 ? 'rgba(255, 215, 0, 0.85)' : 'rgba(212, 175, 55, 0.42)';
-                ctx.fillText(char, i * fontSize, drops[i] * fontSize);
-                if (drops[i] * fontSize > height && Math.random() > 0.975) drops[i] = 0;
-                else drops[i] += 0.45 + Math.random() * 0.35;
-            }
-        }
-        requestAnimationFrame(draw);
-    }
-    document.addEventListener('visibilitychange', () => {
-        running = !document.hidden;
-        if (running) requestAnimationFrame(draw);
-    });
-    window.addEventListener('resize', resize, {passive: true});
-    resize(); draw();
-})();
 </script>
 </body>
 </html>
