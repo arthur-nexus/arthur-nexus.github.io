@@ -3,23 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <meta name="theme-color" content="#0a0a0c">
+    <meta name="theme-color" content="#050505">
     <title>آرثر | Arthur Nexus</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="container">
-    <!-- ===== شاشة الترحيب ===== -->
+    
+    <!-- شعار علوي -->
+    <div class="brand-header">
+        <div class="brand-icon">✦</div>
+        <div class="brand-name">ARTHUR</div>
+    </div>
+
+    <!-- شاشة الترحيب -->
     <div id="home-card" class="card">
-        <div class="status-badge">👑 عالم آرثر الرقمي</div>
-        <h1>مرحباً بك في منصتي</h1>
-        <p>حياك الله في منصة <strong style="color: var(--gold);">آرثر</strong>. وجهتك الأولى للبوتات الذكية والأدوات التقنية الحديثة.</p>
+        <div class="status-badge">عالم آرثر الرقمي</div>
+        <h1>مرحباً بك<br>في منصتي</h1>
+        <p>وجهتك الأولى للبوتات الذكية والأدوات التقنية الحديثة. أهلاً بك في عالم <strong style="color: var(--gold-primary);">آرثر</strong>.</p>
         <button class="btn-primary" style="width: 100%;" onclick="showMenu()">ابدأ الآن ←</button>
     </div>
 
-    <!-- ===== القائمة ===== -->
+    <!-- القائمة -->
     <div id="menu-card" class="card hidden">
-        <div class="status-badge">🧭 اختر وجهتك</div>
+        <div class="status-badge">اختر وجهتك</div>
         <h2>إلى أين تريد الذهاب؟</h2>
         <p>حدد القسم الذي تود الدخول إليه:</p>
         <div class="options-grid">
@@ -28,7 +35,7 @@
                 <p class="option-desc">استخراج كود الربط، فحص حالة الاتصال، وتشغيل بوت آرثر 24/7.</p>
             </a>
             <a href="projects.html" class="option-box">
-                <div class="option-title"><span>🚀 مشاريع وأفكار أخرى</span><span class="tag-live">محدّث</span></div>
+                <div class="option-title"><span>🚀 مشاريع وأفكار</span><span class="tag-live">محدّث</span></div>
                 <p class="option-desc">معرض أدوات آرثر البرمجية والابتكارات التقنية المتجددة.</p>
             </a>
             <a href="developer.html" class="option-box">
@@ -51,7 +58,6 @@
         document.getElementById('home-card').classList.remove('hidden');
     }
 
-    // إذا الرابط فيه ?view=menu اعرض القائمة مباشرة
     window.addEventListener('DOMContentLoaded', () => {
         const params = new URLSearchParams(window.location.search);
         if (params.get('view') === 'menu') {
