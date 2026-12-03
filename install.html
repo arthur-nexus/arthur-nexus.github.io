@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <meta name="theme-color" content="#0a0a0c">
+    <meta name="theme-color" content="#050505">
     <title>تنصيب البوت | Arthur Nexus</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="container">
+    
+    <div class="brand-header">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-name">PAIRING</div>
+    </div>
+
     <div class="card">
-        <div class="status-badge">⚡ نظام الربط المباشر والآمن</div>
+        <div class="status-badge">نظام الربط الآمن</div>
         <h2>تنصيب بوت آرثر</h2>
         <p>أدخل رقم الواتساب الخاص بك مع رمز الدولة (بدون علامة +):</p>
 
         <div class="input-group">
-            <label class="input-label">رقم الهاتف (مثال: 212701912102)</label>
+            <label class="input-label">رقم الهاتف</label>
             <input type="tel" id="wa-number" class="phone-input" placeholder="212701912102" inputmode="numeric" maxlength="15">
         </div>
 
@@ -27,21 +33,21 @@
         <div id="status-result" class="status-pill hidden"></div>
 
         <div id="code-box" class="code-result hidden">
-            <div style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 8px;">كود الربط الخاص بك:</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 8px;">كود الربط الخاص بك:</div>
             <div id="pair-code-display" class="pair-code-text">---- ----</div>
             <button class="btn-secondary" style="margin-top: 12px;" onclick="copyPairCode()">📋 نسخ الكود</button>
-            <p style="font-size: 0.85rem; margin-top: 16px; margin-bottom: 0; color: var(--text-dim);">افتح واتساب ⬅️ الأجهزة المرتبطة ⬅️ الربط برقم الهاتف وأدخل الكود.</p>
+            <p style="font-size: 0.85rem; margin-top: 16px; margin-bottom: 0; color: var(--text-secondary);">افتح واتساب ⬅️ الأجهزة المرتبطة ⬅️ الربط برقم الهاتف وأدخل الكود.</p>
         </div>
 
-        <div id="error-box" style="color: var(--red); margin-top: 16px; font-size: 0.95rem;" class="hidden"></div>
+        <div id="error-box" style="color: var(--danger); margin-top: 16px; font-size: 0.95rem;" class="hidden"></div>
 
         <div class="security-card">
             <div class="security-title">🛡️ الأمان والخصوصية أولاً</div>
-            <p class="security-desc">اتصالك مشفر بالكامل عبر بروتوكول <strong>HTTPS</strong>. لا يتم حفظ أي رسائل خاصة، ويمكنك إلغاء ربط البوت وحذف جلستك في أي لحظة من إعدادات الأجهزة المرتبطة في واتساب أو عبر أمر <code>.تنصيب حذف</code>.</p>
+            <p class="security-desc">اتصالك مشفر بالكامل عبر بروتوكول <strong>HTTPS</strong>. لا يتم حفظ أي رسائل خاصة، ويمكنك إلغاء ربط البوت وحذف جلستك في أي لحظة من إعدادات الأجهزة المرتبطة في واتساب.</p>
         </div>
 
         <div class="divider"></div>
-        <a href="index.html?view=menu" class="btn-secondary">→ العودة للقائمة</a>
+        <a href="index.html?view=menu" class="btn-secondary" style="text-align: center;">→ العودة للقائمة</a>
     </div>
 </div>
 
